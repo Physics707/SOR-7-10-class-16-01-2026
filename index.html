@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Суммативная работа | Электростатика 10 класс</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --text-primary: #e4e4e7;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --neon-cyan: #00f5ff;
+            --neon-cyan-glow: 0 0 10px #00f5ff, 0 0 20px #00f5ff, 0 0 30px #00f5ff;
+            --neon-purple: #bf00ff;
+            --neon-red: #ff3366;
+            --neon-red-glow: 0 0 10px #ff3366, 0 0 20px #ff3366;
+            --border-color: #27272a;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            outline: none;
+            caret-color: var(--neon-cyan);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 0 3px rgba(0, 245, 255, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 500px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1a1a24, #1a1a24);
+            color: var(--text-muted);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-primary.active {
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.15), rgba(191, 0, 255, 0.15));
+            color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+            box-shadow: var(--neon-cyan-glow);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .disclaimer {
+            background: rgba(255, 51, 102, 0.1);
+            border: 1px solid rgba(255, 51, 102, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .disclaimer h3 {
+            color: var(--neon-red);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .disclaimer ul {
+            color: var(--text-secondary);
+            padding-left: 20px;
+            font-size: 0.9rem;
+        }
+
+        .disclaimer li {
+            margin-bottom: 8px;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .timer-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--bg-secondary);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .timer-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            border-radius: 3px;
+            transition: width 1s linear;
+        }
+
+        .timer-fill.warning {
+            background: linear-gradient(90deg, #ff9500, var(--neon-red));
+        }
+
+        .timer-fill.danger {
+            background: var(--neon-red);
+            animation: pulse 0.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .question-number {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .question-number span {
+            color: var(--neon-cyan);
+            font-weight: 600;
+        }
+
+        .timer-display {
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            color: var(--text-primary);
+            padding: 8px 16px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .timer-display.warning {
+            color: #ff9500;
+            border-color: #ff9500;
+        }
+
+        .timer-display.danger {
+            color: var(--neon-red);
+            border-color: var(--neon-red);
+            animation: pulse 0.5s ease-in-out infinite;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .option {
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .option:hover {
+            border-color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .option.selected {
+            border-color: var(--neon-cyan);
+            background: rgba(0, 245, 255, 0.1);
+            color: var(--neon-cyan);
+            box-shadow: var(--neon-cyan-glow);
+        }
+
+        .input-answer {
+            width: 100%;
+            padding: 18px 20px;
+            font-size: 1.2rem;
+            text-align: center;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            transition: var(--transition);
+            outline: none;
+            margin-bottom: 24px;
+            caret-color: var(--neon-cyan);
+            -moz-appearance: textfield;
+        }
+
+        .input-answer::-webkit-outer-spin-button,
+        .input-answer::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .input-answer:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 0 3px rgba(0, 245, 255, 0.1);
+        }
+
+        .input-answer.filled {
+            border-color: var(--neon-cyan);
+            box-shadow: var(--neon-cyan-glow);
+        }
+
+        .input-hint {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: -16px;
+            margin-bottom: 24px;
+        }
+
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border-color);
+            transition: var(--transition);
+        }
+
+        .progress-dot.answered {
+            background: var(--neon-purple);
+        }
+
+        .progress-dot.current {
+            background: var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .result-card {
+            text-align: center;
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .result-details {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .result-info {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: left;
+        }
+
+        .result-info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-info-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-info-label {
+            color: var(--text-muted);
+        }
+
+        .result-info-value {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .attempt-warning {
+            background: rgba(255, 51, 102, 0.15);
+            border: 1px solid var(--neon-red);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .attempt-warning h2 {
+            color: var(--neon-red);
+            margin-bottom: 12px;
+        }
+
+        .attempt-warning p {
+            color: var(--text-secondary);
+        }
+
+        .loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--neon-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 24px;
+            cursor: pointer;
+        }
+
+        .checkbox-container input {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--neon-cyan);
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .checkbox-container span {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Суммативная работа</h1>
+            <p>Раздел: Электростатика | 10 класс</p>
+        </header>
+
+        <!-- Экран регистрации -->
+        <div id="screen-register" class="screen active">
+            <div class="card">
+                <div class="disclaimer">
+                    <h3>⚠️ Важная информация</h3>
+                    <ul>
+                        <li>На каждый вопрос отводится <strong>1 минута 30 секунд</strong></li>
+                        <li>Всего <strong>16 вопросов</strong>: 8 теоретических + 8 расчётных</li>
+                        <li>При переходе на другую вкладку или сворачивании окна тест будет <strong>автоматически завершён</strong></li>
+                        <li>Вернуться к предыдущим вопросам <strong>невозможно</strong></li>
+                        <li>Результаты отправляются <strong>автоматически</strong></li>
+                    </ul>
+                </div>
+
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="student-name">Фамилия и Имя</label>
+                        <input type="text" id="student-name" placeholder="Введите ФИ" required autocomplete="off">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student-class">Класс</label>
+                            <select id="student-class" required>
+                                <option value="">Выберите класс</option>
+                                <option value="10Б">10Б</option>
+                                <option value="10Г">10Г</option>
+                                <option value="10Д">10Д</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-variant">Вариант</label>
+                            <select id="student-variant" required>
+                                <option value="">Выберите вариант</option>
+                                <option value="1">Вариант 1</option>
+                                <option value="2">Вариант 2</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="accept-rules" required>
+                        <span>Я ознакомился(-ась) с правилами и понимаю, что при нарушении тест будет завершён</span>
+                    </div>
+
+                    <button type="submit" id="start-btn" class="btn btn-primary">Начать тест</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Экран теста -->
+        <div id="screen-test" class="screen">
+            <div class="card">
+                <div class="timer-bar">
+                    <div id="timer-fill" class="timer-fill"></div>
+                </div>
+
+                <div class="question-header">
+                    <span class="question-number">Вопрос <span id="current-question">1</span> из <span id="total-questions">16</span></span>
+                    <span id="timer-display" class="timer-display">01:30</span>
+                </div>
+
+                <div class="progress-dots" id="progress-dots"></div>
+
+                <div id="question-container">
+                    <p id="question-text" class="question-text"></p>
+                    <div id="options-container" class="options"></div>
+                    <input type="number" id="input-answer" class="input-answer hidden" placeholder="Введите ответ" autocomplete="off">
+                    <p id="input-hint" class="input-hint hidden">Введите целое число</p>
+                </div>
+
+                <button id="next-btn" class="btn btn-primary">Далее</button>
+            </div>
+        </div>
+
+        <!-- Экран результатов -->
+        <div id="screen-result" class="screen">
+            <div class="card result-card">
+                <div id="result-content">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Отправка результатов...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран нарушения -->
+        <div id="screen-violation" class="screen">
+            <div class="card">
+                <div class="attempt-warning">
+                    <h2>⛔ Тест прерван</h2>
+                    <p>Зафиксировано нарушение: переход с вкладки или сворачивание окна.</p>
+                    <p>Ваша попытка была отправлена.</p>
+                </div>
+                <div id="violation-info" class="result-info"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== КОНФИГУРАЦИЯ ====================
+        const CONFIG = {
+            GOOGLE_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwrKHNw9gHsGxJ2ehFQeJIi76tqUsZpMNmxpRYHK_iZJ6bDIpjJNZuWjj465oCHqzFwXg/exec', // Замените на URL вашего Apps Script
+            TIME_PER_QUESTION: 90, // секунд
+            TOTAL_QUESTIONS: 16
+        };
+
+        // ==================== БАНК ВОПРОСОВ ====================
+        const QUESTIONS = {
+            variant1: {
+                theoretical: [
+                    {
+                        question: "Какая физическая величина характеризует способность тела к электризации?",
+                        options: ["Масса", "Электрический заряд", "Сила тока", "Напряжение"],
+                        correct: 1
+                    },
+                    {
+                        question: "Что происходит с суммарным зарядом изолированной системы тел при электризации?",
+                        options: ["Увеличивается", "Уменьшается", "Остаётся неизменным", "Становится равным нулю"],
+                        correct: 2
+                    },
+                    {
+                        question: "Как изменится сила взаимодействия двух точечных зарядов при увеличении расстояния между ними в 3 раза?",
+                        options: ["Уменьшится в 3 раза", "Увеличится в 3 раза", "Уменьшится в 9 раз", "Увеличится в 9 раз"],
+                        correct: 2
+                    },
+                    {
+                        question: "Напряжённость электрического поля — это...",
+                        options: ["Скалярная величина", "Векторная величина", "Безразмерная величина", "Константа"],
+                        correct: 1
+                    },
+                    {
+                        question: "Какое поле называется однородным?",
+                        options: ["Поле, в котором напряжённость одинакова во всех точках", "Поле точечного заряда", "Поле между разноимёнными зарядами", "Поле внутри проводника"],
+                        correct: 0
+                    },
+                    {
+                        question: "Принцип суперпозиции электрических полей утверждает, что...",
+                        options: ["Поля взаимно уничтожаются", "Результирующее поле равно векторной сумме полей отдельных зарядов", "Поля не влияют друг на друга", "Результирующее поле равно произведению полей"],
+                        correct: 1
+                    },
+                    {
+                        question: "Электроёмкость конденсатора зависит от...",
+                        options: ["Заряда на обкладках", "Напряжения между обкладками", "Геометрии и материала между обкладками", "Силы тока в цепи"],
+                        correct: 2
+                    },
+                    {
+                        question: "Единица измерения электроёмкости в СИ:",
+                        options: ["Кулон", "Вольт", "Фарад", "Ом"],
+                        correct: 2
+                    }
+                ],
+                calculation: [
+                    {
+                        question: "Два точечных заряда q₁ = 4 мкКл и q₂ = 9 мкКл находятся на расстоянии 30 см в вакууме. Найдите силу их взаимодействия (в Н). k = 9·10⁹ Н·м²/Кл²",
+                        answer: 4
+                    },
+                    {
+                        question: "Заряд 6 мкКл равномерно распределён по поверхности сферы площадью 2 м². Найдите поверхностную плотность заряда (в мкКл/м²).",
+                        answer: 3
+                    },
+                    {
+                        question: "Напряжённость электрического поля точечного заряда на расстоянии 0,5 м от него равна 72 кН/Кл. Найдите величину заряда (в мкКл). k = 9·10⁹ Н·м²/Кл²",
+                        answer: 2
+                    },
+                    {
+                        question: "В однородном электрическом поле напряжённостью 500 В/м находится заряд 8 мКл. Какая сила действует на заряд (в Н)?",
+                        answer: 4
+                    },
+                    {
+                        question: "Два одинаковых заряда создают в точке А напряжённости E₁ = 300 В/м и E₂ = 400 В/м, направленные перпендикулярно друг другу. Найдите результирующую напряжённость (в В/м).",
+                        answer: 500
+                    },
+                    {
+                        question: "Конденсатор ёмкостью 20 мкФ заряжен до напряжения 100 В. Какой заряд накоплен на обкладках (в мКл)?",
+                        answer: 2
+                    },
+                    {
+                        question: "При увеличении напряжения на конденсаторе в 3 раза его заряд увеличился на 40 мкКл. Найдите ёмкость конденсатора (в мкФ).",
+                        answer: 20
+                    },
+                    {
+                        question: "Плоский конденсатор имеет площадь обкладок 0,01 м² и расстояние между ними 0,001 м. Диэлектрик — воздух (ε = 1). Найдите ёмкость в пФ. ε₀ = 8,85·10⁻¹² Ф/м",
+                        answer: 89
+                    }
+                ]
+            },
+            variant2: {
+                theoretical: [
+                    {
+                        question: "Элементарный электрический заряд равен заряду:",
+                        options: ["Протона", "Нейтрона", "Атома", "Молекулы"],
+                        correct: 0
+                    },
+                    {
+                        question: "Закон сохранения электрического заряда выполняется:",
+                        options: ["Только в изолированных системах", "Только при трении тел", "В любых системах", "Только в вакууме"],
+                        correct: 2
+                    },
+                    {
+                        question: "Как изменится сила Кулона при уменьшении каждого заряда в 2 раза?",
+                        options: ["Уменьшится в 2 раза", "Уменьшится в 4 раза", "Увеличится в 2 раза", "Не изменится"],
+                        correct: 1
+                    },
+                    {
+                        question: "Направление вектора напряжённости электрического поля совпадает с направлением:",
+                        options: ["Силы, действующей на отрицательный заряд", "Силы, действующей на положительный заряд", "Скорости заряда", "Ускорения отрицательного заряда"],
+                        correct: 1
+                    },
+                    {
+                        question: "Силовые линии электрического поля:",
+                        options: ["Могут пересекаться", "Всегда замкнуты", "Начинаются на положительных и заканчиваются на отрицательных зарядах", "Всегда параллельны"],
+                        correct: 2
+                    },
+                    {
+                        question: "При сложении двух электрических полей в вакууме:",
+                        options: ["Поля ослабляют друг друга", "Напряжённости складываются алгебраически", "Напряжённости складываются векторно", "Поля не взаимодействуют"],
+                        correct: 2
+                    },
+                    {
+                        question: "При параллельном соединении конденсаторов общая ёмкость:",
+                        options: ["Равна сумме ёмкостей", "Меньше наименьшей", "Равна произведению ёмкостей", "Равна частному ёмкостей"],
+                        correct: 0
+                    },
+                    {
+                        question: "Энергия заряженного конденсатора пропорциональна:",
+                        options: ["Заряду в первой степени", "Квадрату напряжения", "Напряжению в первой степени", "Корню из ёмкости"],
+                        correct: 1
+                    }
+                ],
+                calculation: [
+                    {
+                        question: "Два точечных заряда q₁ = 2 мкКл и q₂ = 8 мкКл находятся на расстоянии 40 см в вакууме. Найдите силу их взаимодействия (в Н). k = 9·10⁹ Н·м²/Кл²",
+                        answer: 1
+                    },
+                    {
+                        question: "Объём шара 4 м³ заряжен равномерно с объёмной плотностью заряда 5 мкКл/м³. Найдите полный заряд шара (в мкКл).",
+                        answer: 20
+                    },
+                    {
+                        question: "Какой заряд создаёт электрическое поле напряжённостью 160 кН/Кл на расстоянии 0,3 м от него (в мкКл)? k = 9·10⁹ Н·м²/Кл²",
+                        answer: 2
+                    },
+                    {
+                        question: "На заряд 5 мкКл в однородном электрическом поле действует сила 0,01 Н. Найдите напряжённость поля (в кВ/м).",
+                        answer: 2
+                    },
+                    {
+                        question: "Два поля создают в одной точке напряжённости 600 В/м и 800 В/м под углом 90°. Найдите модуль результирующей напряжённости (в В/м).",
+                        answer: 1000
+                    },
+                    {
+                        question: "На обкладках конденсатора ёмкостью 50 мкФ находится заряд 0,5 мКл. Найдите напряжение на конденсаторе (в В).",
+                        answer: 10
+                    },
+                    {
+                        question: "Два конденсатора ёмкостью 6 мкФ и 3 мкФ соединены последовательно. Найдите общую ёмкость (в мкФ).",
+                        answer: 2
+                    },
+                    {
+                        question: "Конденсатор ёмкостью 10 мкФ заряжен до напряжения 200 В. Найдите энергию конденсатора (в мДж).",
+                        answer: 200
+                    }
+                ]
+            }
+        };
+
+        // ==================== СОСТОЯНИЕ ПРИЛОЖЕНИЯ ====================
+        const state = {
+            studentName: '',
+            studentClass: '',
+            variant: '',
+            currentQuestion: 0,
+            answers: [],
+            score: 0,
+            isViolation: false,
+            timer: null,
+            timeLeft: CONFIG.TIME_PER_QUESTION,
+            questions: [],
+            testStartTime: null,
+            testEndTime: null
+        };
+
+        // ==================== ЭЛЕМЕНТЫ DOM ====================
+        const elements = {
+            screenRegister: document.getElementById('screen-register'),
+            screenTest: document.getElementById('screen-test'),
+            screenResult: document.getElementById('screen-result'),
+            screenViolation: document.getElementById('screen-violation'),
+            registerForm: document.getElementById('register-form'),
+            studentName: document.getElementById('student-name'),
+            studentClass: document.getElementById('student-class'),
+            studentVariant: document.getElementById('student-variant'),
+            acceptRules: document.getElementById('accept-rules'),
+            startBtn: document.getElementById('start-btn'),
+            timerFill: document.getElementById('timer-fill'),
+            timerDisplay: document.getElementById('timer-display'),
+            currentQuestion: document.getElementById('current-question'),
+            totalQuestions: document.getElementById('total-questions'),
+            progressDots: document.getElementById('progress-dots'),
+            questionText: document.getElementById('question-text'),
+            optionsContainer: document.getElementById('options-container'),
+            inputAnswer: document.getElementById('input-answer'),
+            inputHint: document.getElementById('input-hint'),
+            nextBtn: document.getElementById('next-btn'),
+            resultContent: document.getElementById('result-content'),
+            violationInfo: document.getElementById('violation-info')
+        };
+
+        // ==================== ФУНКЦИИ ====================
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function updateButtonState() {
+            const nameValid = elements.studentName.value.trim().length >= 2;
+            const classValid = elements.studentClass.value !== '';
+            const variantValid = elements.studentVariant.value !== '';
+            const rulesAccepted = elements.acceptRules.checked;
+
+            if (nameValid && classValid && variantValid && rulesAccepted) {
+                elements.startBtn.classList.add('active');
+            } else {
+                elements.startBtn.classList.remove('active');
+            }
+        }
+
+        function initProgressDots() {
+            elements.progressDots.innerHTML = '';
+            for (let i = 0; i < CONFIG.TOTAL_QUESTIONS; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot';
+                if (i === 0) dot.classList.add('current');
+                elements.progressDots.appendChild(dot);
+            }
+        }
+
+        function updateProgressDots() {
+            const dots = elements.progressDots.querySelectorAll('.progress-dot');
+            dots.forEach((dot, index) => {
+                dot.classList.remove('current', 'answered');
+                if (index < state.currentQuestion) {
+                    dot.classList.add('answered');
+                } else if (index === state.currentQuestion) {
+                    dot.classList.add('current');
+                }
+            });
+        }
+
+        function prepareQuestions() {
+            const variantData = state.variant === '1' ? QUESTIONS.variant1 : QUESTIONS.variant2;
+            state.questions = [...variantData.theoretical, ...variantData.calculation];
+        }
+
+        function displayQuestion() {
+            const question = state.questions[state.currentQuestion];
+            const isTheoretical = state.currentQuestion < 8;
+
+            elements.currentQuestion.textContent = state.currentQuestion + 1;
+            elements.totalQuestions.textContent = CONFIG.TOTAL_QUESTIONS;
+            elements.questionText.textContent = question.question;
+
+            if (isTheoretical) {
+                elements.optionsContainer.classList.remove('hidden');
+                elements.inputAnswer.classList.add('hidden');
+                elements.inputHint.classList.add('hidden');
+
+                elements.optionsContainer.innerHTML = '';
+                question.options.forEach((option, index) => {
+                    const optionEl = document.createElement('div');
+                    optionEl.className = 'option';
+                    optionEl.textContent = option;
+                    optionEl.addEventListener('click', () => selectOption(index));
+                    elements.optionsContainer.appendChild(optionEl);
+                });
+            } else {
+                elements.optionsContainer.classList.add('hidden');
+                elements.inputAnswer.classList.remove('hidden');
+                elements.inputHint.classList.remove('hidden');
+                elements.inputAnswer.value = '';
+                elements.inputAnswer.classList.remove('filled');
+            }
+
+            elements.nextBtn.classList.remove('active');
+            updateProgressDots();
+            startTimer();
+        }
+
+        function selectOption(index) {
+            const options = elements.optionsContainer.querySelectorAll('.option');
+            options.forEach((opt, i) => {
+                opt.classList.toggle('selected', i === index);
+            });
+            state.answers[state.currentQuestion] = index;
+            elements.nextBtn.classList.add('active');
+        }
+
+        function startTimer() {
+            state.timeLeft = CONFIG.TIME_PER_QUESTION;
+            updateTimerDisplay();
+
+            if (state.timer) clearInterval(state.timer);
+
+            state.timer = setInterval(() => {
+                state.timeLeft--;
+                updateTimerDisplay();
+
+                if (state.timeLeft <= 0) {
+                    clearInterval(state.timer);
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(state.timeLeft / 60);
+            const seconds = state.timeLeft % 60;
+            elements.timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+            const percentage = (state.timeLeft / CONFIG.TIME_PER_QUESTION) * 100;
+            elements.timerFill.style.width = `${percentage}%`;
+
+            elements.timerFill.classList.remove('warning', 'danger');
+            elements.timerDisplay.classList.remove('warning', 'danger');
+
+            if (state.timeLeft <= 15) {
+                elements.timerFill.classList.add('danger');
+                elements.timerDisplay.classList.add('danger');
+            } else if (state.timeLeft <= 30) {
+                elements.timerFill.classList.add('warning');
+                elements.timerDisplay.classList.add('warning');
+            }
+        }
+
+        function nextQuestion() {
+            if (state.timer) clearInterval(state.timer);
+
+            // Сохранение ответа для расчётных вопросов
+            if (state.currentQuestion >= 8) {
+                const inputValue = elements.inputAnswer.value.trim();
+                state.answers[state.currentQuestion] = inputValue !== '' ? parseInt(inputValue, 10) : null;
+            }
+
+            state.currentQuestion++;
+
+            if (state.currentQuestion >= CONFIG.TOTAL_QUESTIONS) {
+                finishTest();
+            } else {
+                displayQuestion();
+            }
+        }
+
+        function calculateScore() {
+            let score = 0;
+            state.questions.forEach((question, index) => {
+                const userAnswer = state.answers[index];
+                if (index < 8) {
+                    // Теоретические вопросы
+                    if (userAnswer === question.correct) score++;
+                } else {
+                    // Расчётные вопросы
+                    if (userAnswer === question.answer) score++;
+                }
+            });
+            return score;
+        }
+
+        function finishTest(isViolation = false) {
+            if (state.timer) clearInterval(state.timer);
+            state.testEndTime = new Date();
+            state.score = calculateScore();
+            state.isViolation = isViolation;
+
+            if (isViolation) {
+                showScreen('screen-violation');
+                displayViolationInfo();
+            } else {
+                showScreen('screen-result');
+            }
+
+            sendResults();
+        }
+
+        function displayViolationInfo() {
+            elements.violationInfo.innerHTML = `
+                <div class="result-info-row">
+                    <span class="result-info-label">ФИ</span>
+                    <span class="result-info-value">${state.studentName}</span>
+                </div>
+                <div class="result-info-row">
+                    <span class="result-info-label">Класс</span>
+                    <span class="result-info-value">${state.studentClass}</span>
+                </div>
+                <div class="result-info-row">
+                    <span class="result-info-label">Вариант</span>
+                    <span class="result-info-value">${state.variant}</span>
+                </div>
+                <div class="result-info-row">
+                    <span class="result-info-label">Баллы</span>
+                    <span class="result-info-value">${state.score} из ${CONFIG.TOTAL_QUESTIONS}</span>
+                </div>
+                <div class="result-info-row">
+                    <span class="result-info-label">Статус</span>
+                    <span class="result-info-value" style="color: var(--neon-red);">Попытка (нарушение)</span>
+                </div>
+            `;
+        }
+
+        function displayResults() {
+            const percentage = Math.round((state.score / CONFIG.TOTAL_QUESTIONS) * 100);
+            let emoji = '📝';
+            if (percentage >= 90) emoji = '🏆';
+            else if (percentage >= 70) emoji = '⭐';
+            else if (percentage >= 50) emoji = '👍';
+
+            elements.resultContent.innerHTML = `
+                <div class="result-icon">${emoji}</div>
+                <div class="result-score">${state.score} / ${CONFIG.TOTAL_QUESTIONS}</div>
+                <p class="result-details">Тест завершён успешно</p>
+                <div class="result-info">
+                    <div class="result-info-row">
+                        <span class="result-info-label">ФИ</span>
+                        <span class="result-info-value">${state.studentName}</span>
+                    </div>
+                    <div class="result-info-row">
+                        <span class="result-info-label">Класс</span>
+                        <span class="result-info-value">${state.studentClass}</span>
+                    </div>
+                    <div class="result-info-row">
+                        <span class="result-info-label">Вариант</span>
+                        <span class="result-info-value">${state.variant}</span>
+                    </div>
+                    <div class="result-info-row">
+                        <span class="result-info-label">Результат</span>
+                        <span class="result-info-value">${percentage}%</span>
+                    </div>
+                    <div class="result-info-row">
+                        <span class="result-info-label">Статус</span>
+                        <span class="result-info-value" style="color: var(--neon-cyan);">Завершён</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function sendResults() {
+            const data = {
+                timestamp: new Date().toISOString(),
+                name: state.studentName,
+                class: state.studentClass,
+                variant: state.variant,
+                score: state.score,
+                total: CONFIG.TOTAL_QUESTIONS,
+                status: state.isViolation ? 'Попытка (нарушение)' : 'Завершён'
+            };
+
+            try {
+                if (CONFIG.GOOGLE_SCRIPT_URL !== 'YOUR_GOOGLE_SCRIPT_URL_HERE') {
+                    await fetch(CONFIG.GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(data)
+                    });
+                }
+            } catch (error) {
+                console.error('Ошибка отправки:', error);
+            }
+
+            if (!state.isViolation) {
+                displayResults();
+            }
+        }
+
+        function setupAntiCheat() {
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden && state.currentQuestion > 0 && state.currentQuestion < CONFIG.TOTAL_QUESTIONS) {
+                    finishTest(true);
+                }
+            });
+
+            window.addEventListener('blur', () => {
+                if (state.currentQuestion > 0 && state.currentQuestion < CONFIG.TOTAL_QUESTIONS) {
+                    finishTest(true);
+                }
+            });
+        }
+
+        // ==================== ОБРАБОТЧИКИ СОБЫТИЙ ====================
+
+        elements.studentName.addEventListener('input', updateButtonState);
+        elements.studentClass.addEventListener('change', updateButtonState);
+        elements.studentVariant.addEventListener('change', updateButtonState);
+        elements.acceptRules.addEventListener('change', updateButtonState);
+
+        elements.inputAnswer.addEventListener('input', () => {
+            const value = elements.inputAnswer.value.trim();
+            if (value !== '') {
+                elements.inputAnswer.classList.add('filled');
+                elements.nextBtn.classList.add('active');
+                state.answers[state.currentQuestion] = parseInt(value, 10);
+            } else {
+                elements.inputAnswer.classList.remove('filled');
+                elements.nextBtn.classList.remove('active');
+            }
+        });
+
+        elements.registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (!elements.startBtn.classList.contains('active')) return;
+
+            state.studentName = elements.studentName.value.trim();
+            state.studentClass = elements.studentClass.value;
+            state.variant = elements.studentVariant.value;
+            state.testStartTime = new Date();
+
+            prepareQuestions();
+            initProgressDots();
+            showScreen('screen-test');
+            displayQuestion();
+            setupAntiCheat();
+        });
+
+        elements.nextBtn.addEventListener('click', () => {
+            if (elements.nextBtn.classList.contains('active')) {
+                nextQuestion();
+            }
+        });
+
+        // Предотвращение контекстного меню
+        document.addEventListener('contextmenu', (e) => e.preventDefault());
+
+        // Предотвращение выделения текста
+        document.addEventListener('selectstart', (e) => e.preventDefault());
+
+        // Предотвращение копирования
+        document.addEventListener('copy', (e) => e.preventDefault());
+
+        // Предотвращение вставки
+        document.addEventListener('paste', (e) => e.preventDefault());
+
+        // Блокировка некоторых горячих клавиш
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && (e.key === 'c' || e.key === 'v' || e.key === 'u' || e.key === 'p')) {
+                e.preventDefault();
+            }
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key === 'I')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
